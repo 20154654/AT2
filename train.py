@@ -502,8 +502,8 @@ if __name__ == '__main__':
     ###############################################################################################################
     log.info("Saving and loading model state_dict for checkpointing demonstration...")
 
+    s_PATH = os.path.join(args.output_dir, 'cifar_net.pt')
     if rank == 0:
-        s_PATH = os.path.join(args.output_dir, 'cifar_net.pt')
         torch.save(net.module.state_dict() if is_distributed else net.state_dict(), s_PATH)
 
     log.info(f"Successfully saved model state_dict to '{s_PATH}'")
